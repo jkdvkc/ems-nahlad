@@ -1,0 +1,56 @@
+name: Publish EMS preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare website files
+        run: |
+          mkdir _site
+          rsync -a --exclude=.git --exclude=.github --exclude=_site --exclude=media-manifest.json ./ _site/
+          python3 - <<'PY'
+          import json,hashlib,urllib.request,time
+          from pathlib import Path
+          base='https://ems-nahlad-palco.jkd20.chatgpt.site/'
+          for asset in json.loads(Path('media-manifest.json').read_text()):
+              path=asset['path']
+              assert path.startswith(('assets/','downloads/')) and '..' not in path
+              target=Path('_site')/path
+              target.parent.mkdir(parents=True,exist_ok=True)
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(base+path,timeout=120) as response:
+                          data=response.read()
+                      assert hashlib.sha256(data).hexdigest()==asset['sha256'], 'Asset integrity check failed'
+                      target.write_bytes(data)
+                      break
+                  except Exception:
+                      if attempt==2: raise
+                      time.sleep(3)
+              print(path)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4

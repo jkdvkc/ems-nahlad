@@ -1,0 +1,182 @@
+[
+  {
+    "path": "assets/blog-hlasenie-poruchy.webp",
+    "sha256": "29a291f66c1555fe9732f81e255cd8e93f915a23d470d09904efbe9515d7bace"
+  },
+  {
+    "path": "assets/blog-modernizacia-riadenia.webp",
+    "sha256": "0e4ff0afa351c504d7a5fa7d4b723b67239aad080db6bec7bfadfc85677f9df3"
+  },
+  {
+    "path": "assets/blog-odovzdanie-dokumentacie.webp",
+    "sha256": "34630b48e1298e721bae1201687dd8b42b60f8825213f1c27cd0df8afa97c6a1"
+  },
+  {
+    "path": "assets/blog-podklady-cenova-ponuka.webp",
+    "sha256": "5e094bf070cea89831605a43e97f0ba72a3b2087aae1515742b68acb9b67f298"
+  },
+  {
+    "path": "assets/blog-postup-vyroby.webp",
+    "sha256": "3f3271bdef7f839fea3823c8bf8f4b5f98763a7d9e9bc3d039962f10d6205bd1"
+  },
+  {
+    "path": "assets/brands/loxone.png",
+    "sha256": "2bd67f95433385f0765c124f00df190222b1f7303f7e9f67e756b0b36d29de0f"
+  },
+  {
+    "path": "assets/brands/schrack.png",
+    "sha256": "48d262747877543fec945bb6ab46ca626c47ec3c88d8b9685ead5a04ed5714f0"
+  },
+  {
+    "path": "assets/brozura-cs.webp",
+    "sha256": "2e7160dd109857cfd51d4c449d178c81c72e9530dd4b869a354ee7debfb0e0c8"
+  },
+  {
+    "path": "assets/brozura-de.webp",
+    "sha256": "d9970dc57abf0e612958b63bb3343a65652e8b6667125db5070b2fada0e06709"
+  },
+  {
+    "path": "assets/brozura-en.webp",
+    "sha256": "60d4ae850642625d2b1c9d4f09324d99191967d1088c3ccd9d1b1ed12dc89a0e"
+  },
+  {
+    "path": "assets/brozura-hu.webp",
+    "sha256": "c71fad6aba431271603c0d0b469936a133c362e075e642b57c2f9e6aa1539381"
+  },
+  {
+    "path": "assets/brozura-sk.webp",
+    "sha256": "80f3f2f75347cfa64ea175be2e6c8217bbac6bf05cb983df903c6b3e34c60b61"
+  },
+  {
+    "path": "assets/clanok-dokumentacia.webp",
+    "sha256": "74cdf38946994fefc61ebdc7da7f5444d327c4830c29bfa6bd4757aa69602d14"
+  },
+  {
+    "path": "assets/clanok-servis.webp",
+    "sha256": "2bb1cdb9ff28ae68fbc80ad9ae50013697af280caf008fbfd2ecfc0ddaf667e1"
+  },
+  {
+    "path": "assets/ems-logo-white.png",
+    "sha256": "2b2c15d3eab595f1886414afca929d756b632486aae3427821ce982ded0f3085"
+  },
+  {
+    "path": "assets/ems-mark.png",
+    "sha256": "2c51584eab12b47440754f073edf92347c1c63fc93bcd69cd30d262549e57f27"
+  },
+  {
+    "path": "assets/hero-ems-papier-720p.mp4",
+    "sha256": "7abaf7bf178aca6bd257fe0231c54e5ad30009c8d838c9a5daf93bc026f6e6a6"
+  },
+  {
+    "path": "assets/hero-ems-papier-mobil.mp4",
+    "sha256": "63018db19b20b2e32bf8e073ed5c721f0b4bd5d35cb2548c282ef4895c74bf18"
+  },
+  {
+    "path": "assets/hero-ems-papier-poster.webp",
+    "sha256": "12d26738d37f04468bc25e7c88a8225bf5f77669a2b1b8285f33b4ff52fd2a08"
+  },
+  {
+    "path": "assets/pisma/ibmplexmono-regular.woff2",
+    "sha256": "94d9550c34c0283ae2b27d1980141a1e51c7eb609ab30d96514803420806cc8e"
+  },
+  {
+    "path": "assets/pisma/ibmplexsans-bold.woff2",
+    "sha256": "9eb949c5c9f2934adf890621588d726c361470e38b060ad8651f27884faab4c0"
+  },
+  {
+    "path": "assets/pisma/ibmplexsans-medium.woff2",
+    "sha256": "1fe68510975556949569b34583b9b8235b4caa11ea94560d6df539c5647d32fd"
+  },
+  {
+    "path": "assets/pisma/ibmplexsans-regular.woff2",
+    "sha256": "add5e4cd03cd7b26f93879057ff194485f05160df3979c18617e6d79e8740ab7"
+  },
+  {
+    "path": "assets/pisma/ibmplexsans-semibold.woff2",
+    "sha256": "9e91fb89e40993af03395c3b15fd252cd71d15cbe44eaccc48af3dd0837ffb3d"
+  },
+  {
+    "path": "assets/plc.webp",
+    "sha256": "02d041201650fd3503386b454571a959dfc2d7dde8e28cf2d1fddd6a06092e8c"
+  },
+  {
+    "path": "assets/prevadzka.webp",
+    "sha256": "7a511b4a7f6e5fb1068ee35ff700f412f496e3f0c4a1a3c5761494c88a4f122b"
+  },
+  {
+    "path": "assets/produkty.webp",
+    "sha256": "caf18bbd7f9f62de306d2ed35d6c70e3d9ef18396826ede4f349883f6c17aabb"
+  },
+  {
+    "path": "assets/robot-fal-loop-720p.mp4",
+    "sha256": "e4eda263aec4c86d6728ee05c52cfbbb30920a890dd1877322dd1e85718a5480"
+  },
+  {
+    "path": "assets/robot-fal-poster.webp",
+    "sha256": "fc5d4df523a308c00982befdc7be24da7680b8a6cf3f4ce08dda625a71abe8c4"
+  },
+  {
+    "path": "assets/robot-pevna-zakladna.png",
+    "sha256": "e43bb9e1c864d72f3fd0b177f8352050f85f2606ebad8ca909dc680819bc7f05"
+  },
+  {
+    "path": "assets/rozvadzac.webp",
+    "sha256": "9839eed48c7d8c847a8dd8431572fc419c2c6203d77ac898b91cc9a67a56ee88"
+  },
+  {
+    "path": "assets/rozvadzace-plynula-slucka.mp4",
+    "sha256": "8ba28097ee260c0beaeadeb9ce9ecee8b53d805ac1d63c50789b9fa9c296ee2c"
+  },
+  {
+    "path": "assets/rozvadzace-pozadie.jpg",
+    "sha256": "b6c9bda948a8ce24178530699e7e91b9751c2d0d47bcbdd6b85c0d9e32f2b3ee"
+  },
+  {
+    "path": "assets/sluzba-modernizacia.webp",
+    "sha256": "9de624b2daaa07403e9a9023db59bd9af41bcdd820fb6d02a5c73ab1b88d0688"
+  },
+  {
+    "path": "assets/sluzba-montaz.webp",
+    "sha256": "49871f997a71a61360340541c2e6d9f8032c9fabe54a7f2c80fa8d63693e7795"
+  },
+  {
+    "path": "assets/sluzba-programovanie.webp",
+    "sha256": "5328037e01125ff6941aef56141b7bd272094f10dfb0fb58283c6113201cfc47"
+  },
+  {
+    "path": "assets/sluzba-projektovanie.webp",
+    "sha256": "65241a217610b5117cedb29724f2d9d44eca2745d693c3c06ff35cd93149c358"
+  },
+  {
+    "path": "assets/sluzba-servis.webp",
+    "sha256": "10af348d3890aa123b0126864fd67b5db0a4c505762e88d1a655107b237b9725"
+  },
+  {
+    "path": "assets/sluzba-vyroba.webp",
+    "sha256": "86e78be09f5f2c527dffc051a18be92746da9287e7a9b97aa2ee5a61e36f5559"
+  },
+  {
+    "path": "assets/vyroba-scena.webp",
+    "sha256": "c34a16d738612ae1c6905bad6b663736a08a66278f3e109fd733402864f6bb54"
+  },
+  {
+    "path": "downloads/cs/ems-brozura-a4.pdf",
+    "sha256": "369cc9383a10fc8d3cf805509c1617c9cdedd6b7407433376baa1f843c1625e5"
+  },
+  {
+    "path": "downloads/de/ems-brozura-a4.pdf",
+    "sha256": "a07e06d9432b44b7ec6bcf4c5cfe59458f00f2d3ac752109f95e1b3af834aa25"
+  },
+  {
+    "path": "downloads/en/ems-brozura-a4.pdf",
+    "sha256": "ec20bee6b722618a453015a9843a0866e2e40ea7fac7a9c69ca7118ce5c02650"
+  },
+  {
+    "path": "downloads/hu/ems-brozura-a4.pdf",
+    "sha256": "407e86607211530374250632a78b67d2c34e85d91c1e4af5894dbb8f98696608"
+  },
+  {
+    "path": "downloads/sk/ems-brozura-a4.pdf",
+    "sha256": "a9fc955e6cae3311cd6a0eba7580a0eac5dba487607ed57e5f1c974b06c54756"
+  }
+]
