@@ -1,0 +1,13 @@
+DirectoryIndex index.html
+Options -Indexes
+AddType application/pdf .pdf
+AddType video/mp4 .mp4
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType video/mp4 "access plus 1 week"
+</IfModule>
