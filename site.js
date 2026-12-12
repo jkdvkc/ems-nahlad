@@ -15,7 +15,7 @@ if(location.protocol==='file:'){document.querySelectorAll('a[href]').forEach(a=>
 // Social profiles are connected here once their public URLs are supplied.
 (()=>{const footer=document.querySelector('footer');if(!footer||footer.querySelector('.footer-social'))return;
 const profiles=[
- ['LinkedIn','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/>'],
+ ['LinkedIn','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/>','https://www.linkedin.com/company/ems-switchboards/'],
  ['X','<path d="M4 3h4l12 18h-4L4 3Zm16 0L4 21"/>'],
  ['Facebook','<path d="M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V2h-3c-4 0-5 2-5 5v2H7v4h3v8"/>'],
  ['Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'],
