@@ -54,6 +54,17 @@ jobs:
           echo '793c1d4238bbcd63586aea29628221d789fc1b8d5ae97bebe7732b14c1a0a637  /tmp/ems-robot-portrait.mp4' | sha256sum --check
           ffmpeg -hide_banner -loglevel error -i /tmp/ems-robot-portrait.mp4 -map 0:v:0 -an -c:v copy -movflags +faststart _site/assets/robot-loop-portrait-720p.mp4
           ffmpeg -hide_banner -loglevel error -i /tmp/ems-robot-portrait.mp4 -frames:v 1 _site/assets/robot-loop-portrait-poster.webp
+      - name: Refresh video asset references
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for page in Path('_site').rglob('*.html'):
+              html=page.read_text()
+              html=re.sub(r'home\.js\?v=[^"]+', 'home.js?v=portrait-loop2', html)
+              html=re.sub(r'style\.css\?v=[^"]+', 'style.css?v=portrait-loop2', html)
+              page.write_text(html)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
