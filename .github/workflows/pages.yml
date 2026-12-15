@@ -48,6 +48,12 @@ jobs:
           curl --fail --location --retry 3 'https://v3b.fal.media/files/b/0ab6929f/9qBwpCG2SJupoJ1RjW4dp_output.mp4' --output /tmp/ems-source-portrait.mp4
           echo '90aa8f08e124855a970fb08ec122b537b89e6c682c320f6c1060f179d571a4cc  /tmp/ems-source-portrait.mp4' | sha256sum --check
           ffmpeg -hide_banner -loglevel error -i /tmp/ems-source-portrait.mp4 -map 0:v:0 -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 12 -keyint_min 12 -sc_threshold 0 -movflags +faststart _site/assets/hero-ems-4k-mobile.mp4
+      - name: Prepare portrait robot loop
+        run: |
+          curl --fail --location --retry 3 'https://v3b.fal.media/files/b/0ab692e9/u7dlt4TPIJCNMk4rPkeg2_output.mp4' --output /tmp/ems-robot-portrait.mp4
+          echo '793c1d4238bbcd63586aea29628221d789fc1b8d5ae97bebe7732b14c1a0a637  /tmp/ems-robot-portrait.mp4' | sha256sum --check
+          ffmpeg -hide_banner -loglevel error -i /tmp/ems-robot-portrait.mp4 -map 0:v:0 -an -c:v copy -movflags +faststart _site/assets/robot-loop-portrait-720p.mp4
+          ffmpeg -hide_banner -loglevel error -i /tmp/ems-robot-portrait.mp4 -frames:v 1 _site/assets/robot-loop-portrait-poster.webp
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
