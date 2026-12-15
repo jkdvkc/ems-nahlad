@@ -38,6 +38,14 @@ jobs:
                       time.sleep(3)
               print(path)
           PY
+      - name: Prepare 4K scroll film
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          curl --fail --location --retry 3 'https://v3b.fal.media/files/b/0ab6923c/jf1ABOJE3Dim4QoaahJ8d_output.mp4' --output /tmp/ems-source-4k.mp4
+          echo '6a2f6a8a6f58ca4c21ab9b2fac08b7876a152e660367464c3dd1071a9eb7c99a  /tmp/ems-source-4k.mp4' | sha256sum --check
+          ffmpeg -hide_banner -loglevel error -i /tmp/ems-source-4k.mp4 -map 0:v:0 -an -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -g 12 -keyint_min 12 -sc_threshold 0 -movflags +faststart _site/assets/hero-ems-4k.mp4
+          ffmpeg -hide_banner -loglevel error -i /tmp/ems-source-4k.mp4 -map 0:v:0 -an -vf scale=1280:720 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 12 -keyint_min 12 -sc_threshold 0 -movflags +faststart _site/assets/hero-ems-4k-mobile.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
