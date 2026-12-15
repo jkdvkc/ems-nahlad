@@ -49,7 +49,19 @@ button.addEventListener('click',()=>{if(v.paused){userPaused=false;play();}else{
 (()=>{const chart=document.querySelector('.status-spark svg');if(!chart)return;const mq=matchMedia('(prefers-reduced-motion: reduce)');function sync(){if(mq.matches)chart.pauseAnimations();else chart.unpauseAnimations();}mq.addEventListener('change',sync);sync();})();
 
 (()=>{const host=document.querySelector('.hero-finish'),frame=document.querySelector('.finish-frame'),v=document.querySelector('.finish-loop'),button=document.querySelector('.finish-motion'),hero=document.querySelector('.hero'),mq=matchMedia('(prefers-reduced-motion: reduce)');if(!v)return;let loaded=false,manualPause=false,playing=false,busy=false;
-function fit(){const w=host.clientWidth,h=host.clientHeight,scale=Math.max(w/1672,h/941),left=(w-1672*scale)*(innerWidth<=600?.68:.5);frame.style.width=(1672*scale)+'px';frame.style.height=(941*scale)+'px';frame.style.left=left+'px';frame.style.top=((h-941*scale)*.5)+'px';}
+const portrait=innerWidth<=600;
+if(portrait){
+const base=new URL('.',new URL(document.querySelector('script[src*="home.js"]').getAttribute('src'),location.href));
+v.dataset.src=new URL('assets/robot-loop-portrait-720p.mp4',base).href;
+const poster=new URL('assets/robot-loop-portrait-poster.webp',base).href;
+v.poster=poster;frame.querySelector('.finish-poster').src=poster;
+const effects=frame.querySelector('.finish-effects');
+effects.setAttribute('viewBox','0 0 720 1280');
+effects.querySelectorAll('path').forEach(p=>p.setAttribute('d','M211 697 C180 740 15 700 34 776 C-30 835 290 850 301 916 C330 1030 120 1180 45 1280'));
+effects.querySelector('.finish-blue-pulse').setAttribute('stroke-width','3');
+effects.querySelectorAll('.finish-led').forEach((led,i)=>{led.setAttribute('x',String(150+i*20));led.setAttribute('y','510');});
+}
+function fit(){const w=host.clientWidth,h=host.clientHeight,bw=portrait?720:1672,bh=portrait?1280:941,scale=Math.max(w/bw,h/bh),left=(w-bw*scale)*.5;frame.style.width=(bw*scale)+'px';frame.style.height=(bh*scale)+'px';frame.style.left=left+'px';frame.style.top=((h-bh*scale)*.5)+'px';}
 async function sync(){busy=false;fit();const b=hero.getBoundingClientRect(),visible=Number(host.style.opacity)>.12&&b.bottom>0&&b.top<innerHeight&&!document.hidden;const enabled=visible&&!mq.matches&&!navigator.connection?.saveData&&!manualPause;button.hidden=!visible||mq.matches;host.classList.toggle('finish-running',enabled);if(enabled){if(!loaded){v.src=v.dataset.src;v.load();loaded=true;}if(!playing){playing=true;try{await v.play();}catch{playing=false;}}}else{v.pause();playing=false;}}
 function queue(){if(!busy){busy=true;requestAnimationFrame(sync);}}
 button.addEventListener('click',()=>{manualPause=!manualPause;button.textContent=manualPause?'▷':'Ⅱ';button.setAttribute('aria-label',manualPause?emsRuntime.ui.play_robot:emsRuntime.ui.pause_robot);button.setAttribute('aria-pressed',String(manualPause));queue();});window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});document.addEventListener('visibilitychange',queue);mq.addEventListener('change',queue);new ResizeObserver(queue).observe(host);queue();})();
