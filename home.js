@@ -22,10 +22,22 @@ const chapters=emsRuntime.chapters;
 let loaded=false,ready=false,target=0,seekPending=false,videoRAF=false,heroProgress=0,handoffMix=0;
 function renderCaption(){const time=Number(video.currentTime)||0;const chapter=chapters.find(c=>time>=c.start&&time<=c.end);let alpha=0;if(chapter&&!reduced.matches){alpha=Math.min(clamp((time-chapter.start)/.4),clamp((chapter.end-time)/.45))*(1-handoffMix);caption.querySelector('.caption-number').textContent=chapter.n;caption.querySelector('h2').textContent=chapter.title;caption.querySelector('p').textContent=chapter.text;caption.setAttribute('data-side',chapter.side);}caption.style.opacity=alpha;caption.style.transform=`translate3d(${(1-alpha)*(chapter?.side==='right'?18:-18)}px,0,0)`;const copyOpacity=reduced.matches||!ready?1:heroProgress<.012?1:handoffMix;heroCopy.style.opacity=copyOpacity;heroCopy.inert=copyOpacity<.1;caption.setAttribute("aria-hidden",String(alpha<.1));}
 document.querySelectorAll('[data-legal-link]').forEach(a=>a.addEventListener('click',()=>{const panel=document.querySelector(a.getAttribute('href'));if(panel)panel.open=true;}));
-async function loadVideo(){if(loaded)return;loaded=true;const mediaBase=new URL('.',new URL(document.querySelector('script[src*="home.js"]').getAttribute('src'),location.href));const source=new URL(innerWidth<=600?'assets/hero-ems-4k-mobile.mp4?v=portrait1':'assets/hero-ems-4k.mp4',mediaBase).href;video.preload='auto';video.muted=true;
- // A local media buffer also supports accurate seeking on hosts without byte ranges.
- try{const response=await fetch(source);if(!response.ok)throw new Error('Video unavailable');const blob=await response.blob();video.src=URL.createObjectURL(blob);}catch(error){video.src=source;}
- video.load();}
+function loadVideo(){
+ if(loaded)return;
+ loaded=true;
+ const mediaBase=new URL('.',new URL(document.querySelector('script[src*="home.js"]').getAttribute('src'),location.href));
+ const source=new URL(innerWidth<=600?'assets/hero-ems-4k-mobile.mp4?v=portrait1':'assets/hero-ems-4k.mp4',mediaBase).href;
+ video.preload='auto';video.muted=true;
+ // Let the browser request byte ranges instead of buffering the complete 4K file.
+ let retried=false;
+ video.addEventListener('error',()=>{
+  if(retried||video.error?.code!==2)return;
+  retried=true;
+  const retry=new URL(source);retry.searchParams.set('retry','1');
+  video.src=retry.href;video.load();
+ });
+ video.src=source;video.load();
+}
 
 function seekVideo(){if(!ready||video.seeking||seekPending||!Number.isFinite(video.duration))return;const t=clamp(target)*(video.duration-.045);if(Math.abs(video.currentTime-t)>.025){seekPending=true;video.currentTime=t;}}
 function syncVideo(){videoRAF=false;const rect=heroScroll.getBoundingClientRect(),travel=Math.max(1,heroScroll.offsetHeight-hero.offsetHeight);const p=clamp(-rect.top/travel);heroProgress=p;hero.classList.toggle('film-active',p>.012&&p<.95&&ready&&!reduced.matches);target=clamp(p/.85);const fade=clamp((p-.85)/.1),mix=fade*fade*(3-2*fade);handoffMix=mix;finish.style.opacity=reduced.matches?1:mix;film.style.opacity=reduced.matches?0:1-mix;if(!reduced.matches)seekVideo();renderCaption();}
