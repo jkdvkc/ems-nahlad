@@ -67,7 +67,7 @@ jobs:
           import re
           for page in Path('_site').rglob('*.html'):
               html=page.read_text()
-              html=re.sub(r'home\.js\?v=[^"]+', 'home.js?v=all-four-videos1', html)
+              html=re.sub(r'home\.js\?v=[^"]+', 'home.js?v=stream2', html)
               html=re.sub(r'style\.css\?v=[^"]+', 'style.css?v=all-four-videos1', html)
               page.write_text(html)
           PY
